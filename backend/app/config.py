@@ -35,6 +35,8 @@ class Settings:
     db_pool_timeout: int = field(default_factory=lambda: _int("DB_POOL_TIMEOUT_SECONDS", 30))
 
     jwt_secret: str = field(default_factory=lambda: _env("JWT_SECRET"))
+    #: comma-separated browser origins allowed to call the API cross-site (e.g. the Vercel URL). Empty = no CORS.
+    cors_origins: str = field(default_factory=lambda: _env("CORS_ORIGINS"))
     jwt_algorithm: str = "HS256"
     jwt_issuer: str = field(default_factory=lambda: _env("JWT_ISSUER", "timetable-api"))
     access_token_ttl_seconds: int = field(default_factory=lambda: _int("ACCESS_TOKEN_TTL_SECONDS", 3600))

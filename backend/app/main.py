@@ -45,6 +45,11 @@ def create_app(settings: Optional[Settings] = None, session_factory: Optional[as
             await engine.dispose()
 
     app = FastAPI(title="School Timetable Engine", version="1.1.0", lifespan=lifespan)
+    origins = [o.strip().rstrip("/") for o in settings.cors_origins.split(",") if o.strip()]
+    if origins:
+        from fastapi.middleware.cors import CORSMiddleware
+        app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["*"],
+                           allow_headers=["Authorization", "Content-Type"], expose_headers=["Content-Disposition"])
     app.state.settings = settings
     app.state.session_factory = session_factory
     app.state.timetable_service = TimetableService(session_factory, settings, solver_fn=solver_fn)

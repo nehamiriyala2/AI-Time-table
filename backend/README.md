@@ -139,3 +139,12 @@ Endpoints (principal only): `GET /api/v1/generation/preflight`, `GET /api/v1/tim
 
 Start: `alembic upgrade head`, then `uvicorn app.main:create_app --factory --port 8000`;
 frontend: `npm run dev` (Vite proxies `/api`). PDF export needs `reportlab` (in requirements.txt).
+
+## Hosted demo (Vercel frontend + container backend)
+
+* Frontend: deploy `frontend/` to Vercel; set `VITE_API_BASE_URL` to the backend's public URL (no trailing slash).
+* Backend: build `backend/Dockerfile` on any container host (Render, Railway, Fly.io) with a managed PostgreSQL.
+  Environment: `DATABASE_URL`, `JWT_SECRET` (>= 32 random chars), `CORS_ORIGINS` (the Vercel URL).
+  The entrypoint runs `alembic upgrade head` and, with `DEMO_SEED=1` + `DEMO_PRINCIPAL_PASSWORD`, seeds the demo.
+  `seed-demo` refuses `ENVIRONMENT=production`, so a throw-away *demo* deployment must use `ENVIRONMENT=development`
+  (this relaxes production checks; never do that for real school data).
