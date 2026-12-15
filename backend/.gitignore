@@ -1,0 +1,7 @@
+.venv/
+.venv311/
+.pgdata/
+__pycache__/
+.env
+*.db
+.pytest_cache/
